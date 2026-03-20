@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Certifications | NOCTURNAL GALLERY</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#4d4635",
+                        "primary-container": "#d4af37",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-tint": "#e9c349",
+                        "on-background": "#e5e2e1",
+                        "inverse-primary": "#735c00",
+                        "on-primary-fixed": "#241a00",
+                        "surface-dim": "#131313",
+                        "primary": "#f2ca50",
+                        "tertiary": "#e9cc7a",
+                        "on-tertiary-container": "#554300",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#e1c474",
+                        "surface-container": "#201f1f",
+                        "secondary-fixed-dim": "#e5c365",
+                        "on-secondary-container": "#f8d575",
+                        "background": "#131313",
+                        "on-primary-fixed-variant": "#574500",
+                        "tertiary-fixed": "#fee08c",
+                        "surface-container-highest": "#353534",
+                        "on-tertiary-fixed-variant": "#574400",
+                        "on-tertiary-fixed": "#241a00",
+                        "tertiary-container": "#ccb062",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#d0c5af",
+                        "on-secondary": "#3d2f00",
+                        "secondary-container": "#745b00",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary": "#e5c365",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#ffe08c",
+                        "surface": "#131313",
+                        "inverse-on-surface": "#313030",
+                        "surface-variant": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#393939",
+                        "on-primary-container": "#554300",
+                        "on-error": "#690005",
+                        "outline": "#99907c",
+                        "on-secondary-fixed": "#241a00",
+                        "primary-fixed": "#ffe088",
+                        "on-tertiary": "#3d2f00",
+                        "on-primary": "#3c2f00",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#584400"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: { "DEFAULT": "0rem", "lg": "0rem", "xl": "0rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .perspective-container {
+            perspective: 2000px;
+        }
+
+        .card-3d {
+            transform: rotateY(-15deg) rotateX(5deg);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .card-3d:hover {
+            transform: rotateY(0deg) rotateX(0deg) scale(1.02);
+        }
+
+        .gold-glint {
+            background: linear-gradient(135deg, rgba(198, 164, 53, 0.3) 0%, rgba(198, 164, 53, 0) 50%, rgba(198, 164, 53, 0.3) 100%);
+        }
+
+        .text-shadow-gold {
+            text-shadow: 0 0 15px rgba(198, 164, 53, 0.4);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Lightbox Modal Styles */
+        #cert-lightbox {
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            backdrop-filter: blur(0px);
+        }
+
+        #cert-lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+            backdrop-filter: blur(15px);
+        }
+
+        #lightbox-img {
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(242, 202, 80, 0.1);
+        }
+
+        #cert-lightbox.active #lightbox-img {
+            transform: scale(1) translateY(0);
+        }
+
+        .lightbox-close-btn {
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            color: #f2ca50;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+    <!-- TopNavBar -->
+    <nav
+        class="bg-[#131313]/80 backdrop-blur-2xl rounded-none w-full sticky top-0 z-50 bg-gradient-to-b from-[#353534]/10 to-transparent">
+        <div class="flex justify-between items-center px-12 py-8 max-w-screen-2xl mx-auto">
+            <div class="text-2xl font-bold tracking-tighter text-[#c6a435] font-headline">GOUTHAM POTHURAJU</div>
+            <div class="hidden md:flex items-center space-x-12">
+                <a class="font-['Space_Grotesk'] uppercase tracking-[0.2em] text-sm hover:text-zinc-200 hover:text-[#d4af37] transition-all duration-500 ease-in-out text-zinc-400 hover:text-white transition-colors"
+                    href="Gouthamportifolio.html">Home</a>
+                <a class="font-['Space_Grotesk'] uppercase tracking-[0.2em] text-sm text-zinc-500 hover:text-zinc-200 hover:text-[#d4af37] transition-all duration-500 ease-in-out"
+                    href="Gouthamportifolio.html#vision">Vision</a>
+                <a class="font-['Space_Grotesk'] uppercase tracking-[0.2em] text-sm text-zinc-500 hover:text-zinc-200 hover:text-[#d4af37] transition-all duration-500 ease-in-out"
+                    href="Gouthamportifolio.html#narrative">Narrative</a>
+                <a class="font-['Space_Grotesk'] uppercase tracking-[0.2em] text-sm text-zinc-500 hover:text-zinc-200 hover:text-[#d4af37] transition-all duration-500 ease-in-out"
+                    href="Gouthamportifolio.html#projects">Projects</a>
+                <a class="font-['Space_Grotesk'] uppercase tracking-[0.2em] text-sm text-zinc-500 hover:text-zinc-200 hover:text-[#d4af37] transition-all duration-500 ease-in-out"
+                    href="Gouthamportifolio.html#impact">Skills</a>
+                <a class="font-['Space_Grotesk'] uppercase tracking-[0.2em] text-sm text-[#c6a435] font-bold border-b border-[#c6a435] pb-1"
+                    href="#">Certifications</a>
+            </div>
+            
+        </div>
+    </nav>
+    <main class="min-h-screen relative overflow-hidden">
+        <!-- Spotlight Background Element -->
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-surface-bright/10 via-background to-background pointer-events-none -z-10">
+        </div>
+        <!-- Header Section -->
+        <section class="max-w-screen-2xl mx-auto px-12 pt-24 pb-12">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+                <!-- Text -->
+                <div class="max-w-3xl">
+                    <span class="font-headline text-primary tracking-[0.3em] uppercase text-xs mb-4 block">Validation of
+                        Excellence</span>
+                    <h1
+                        class="font-headline text-6xl md:text-8xl font-bold tracking-tighter text-on-background leading-none mb-8">
+                        CERTIFICATIONS<span class="text-primary">.</span>
+                    </h1>
+                    <p class="text-on-surface-variant text-lg max-w-xl font-light leading-relaxed">
+                        A curated gallery of professional milestones and design credentials, demonstrating a commitment
+                        to
+                        technical precision and creative mastery.
+                    </p>
+                </div>
+                <!-- Gold Certificate Vector Symbol -->
+                <div class="shrink-0 opacity-80 animate-pulse-slow"
+                    style="filter: drop-shadow(0 0 30px rgba(242,202,80,0.4))">
+                    <svg width="200" height="220" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Scroll / Certificate body -->
+                        <rect x="20" y="30" width="160" height="140" rx="8" fill="#1c1b1b" stroke="#f2ca50"
+                            stroke-width="2" />
+                        <!-- Top curl -->
+                        <ellipse cx="100" cy="30" rx="80" ry="12" fill="#d4af37" opacity="0.6" />
+                        <ellipse cx="100" cy="30" rx="80" ry="12" fill="none" stroke="#f2ca50" stroke-width="1.5" />
+                        <!-- Bottom curl -->
+                        <ellipse cx="100" cy="170" rx="80" ry="12" fill="#d4af37" opacity="0.6" />
+                        <ellipse cx="100" cy="170" rx="80" ry="12" fill="none" stroke="#f2ca50" stroke-width="1.5" />
+                        <!-- Star / seal in center -->
+                        <circle cx="100" cy="100" r="28" fill="#f2ca50" opacity="0.15" />
+                        <circle cx="100" cy="100" r="28" stroke="#f2ca50" stroke-width="1.5" stroke-dasharray="4 3" />
+                        <!-- Star shape -->
+                        <polygon points="100,74 106,93 126,93 110,105 116,124 100,113 84,124 90,105 74,93 94,93"
+                            fill="#f2ca50" />
+                        <!-- Ribbon -->
+                        <rect x="89" y="148" width="8" height="40" rx="2" fill="#d4af37" />
+                        <rect x="103" y="148" width="8" height="40" rx="2" fill="#f2ca50" />
+                        <!-- Ribbon ends -->
+                        <polygon points="89,188 97,188 93,200" fill="#d4af37" />
+                        <polygon points="103,188 111,188 107,200" fill="#f2ca50" />
+                        <!-- Lines on document -->
+                        <line x1="45" y1="60" x2="155" y2="60" stroke="#f2ca50" stroke-width="1" opacity="0.3" />
+                        <line x1="45" y1="135" x2="155" y2="135" stroke="#f2ca50" stroke-width="1" opacity="0.3" />
+                        <line x1="45" y1="145" x2="100" y2="145" stroke="#f2ca50" stroke-width="1" opacity="0.3" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+        <!-- 3D Carousel Section -->
+        <section class="relative py-24 overflow-visible">
+            <div class="max-w-screen-2xl mx-auto px-12 flex items-center justify-between mb-12">
+                <div class="flex space-x-4">
+                    <button id="carousel-prev"
+                        class="w-14 h-14 border border-outline-variant/30 flex items-center justify-center hover:bg-primary-container/10 transition-colors group">
+                        <span
+                            class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">arrow_back_ios_new</span>
+                    </button>
+                    <button id="carousel-next"
+                        class="w-14 h-14 border border-outline-variant/30 flex items-center justify-center hover:bg-primary-container/10 transition-colors group">
+                        <span
+                            class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">arrow_forward_ios</span>
+                    </button>
+                </div>
+                <div class="h-[1px] flex-grow mx-12 bg-gradient-to-r from-outline-variant/50 to-transparent"></div>
+            </div>
+            <div class="perspective-container w-full">
+                <div id="cert-carousel"
+                    class="w-full overflow-x-auto no-scrollbar cursor-grab active:cursor-grabbing pb-32"
+                    style="scroll-behavior: smooth;">
+                    <div class="flex px-12 space-x-16 min-w-max">
+                        <!-- Certification Card 1 -->
+                        <div
+                            class="card-3d w-[500px] h-[650px] bg-surface-container-lowest border border-outline-variant/20 relative group overflow-hidden">
+                            <div
+                                class="absolute inset-0 gold-glint opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                            </div>
+                            <div class="p-10 h-full flex flex-col justify-between relative z-10">
+                                <div>
+                                    <div class="flex justify-between items-start mb-12">
+                                        <span class="material-symbols-outlined text-primary text-4xl"
+                                            style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                                        <span
+                                            class="font-headline text-[10px] tracking-widest text-zinc-500 uppercase">Ref.
+                                            042/ANITS</span>
+                                    </div>
+                                    <h3 class="font-headline text-3xl font-bold text-on-surface mb-6 leading-tight">
+                                        Official
+                                        Logo Design – Silver Jubilee</h3>
+                                    <div class="h-[2px] w-12 bg-primary mb-8"></div>
+                                    <p class="text-on-surface-variant text-sm leading-relaxed font-light mb-4">
+                                        Awarded by Anil Neerukonda Institute of Technology &amp; Sciences for the
+                                        25th-anniversary identity.
+                                    </p>
+                                    <ul class="space-y-2">
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Brand Architecture
+                                        </li>
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Emblem Synthesis
+                                        </li>
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Institutional Identity
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Certificate Preview + Button -->
+                                <div class="mt-6">
+                                    <div
+                                        class="relative h-36 w-full bg-surface-container-low overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+                                        <img class="w-full h-full object-cover opacity-40 group-hover:opacity-80 transition-opacity"
+                                            src="https://res.cloudinary.com/dwye0zvy0/image/upload/v1774006610/25_LOGO.jpg_pwcbxq.jpg"
+                                            alt="Silver Jubilee Certificate" />
+                                        <div class="absolute inset-0 border border-primary/20 m-2 pointer-events-none">
+                                        </div>
+                                    </div>
+                                    <button
+                                        onclick="openLightbox('https://res.cloudinary.com/dwye0zvy0/image/upload/v1774006610/25_LOGO.jpg_pwcbxq.jpg', 'Official Logo Design – Silver Jubilee')"
+                                        class="mt-4 w-full py-3 flex items-center justify-center gap-2 bg-gradient-to-r from-[#f2ca50] to-[#d4af37] text-black font-headline text-sm tracking-wider rounded-sm hover:opacity-90 active:scale-95 transition-all">
+                                        <span class="material-symbols-outlined text-lg"
+                                            style="font-variation-settings:'FILL' 1">visibility</span>
+                                        View Certificate
+                                    </button>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute bottom-0 right-0 w-24 h-24 bg-primary/5 -mr-12 -mb-12 rotate-45 border-t border-l border-primary/20">
+                            </div>
+                        </div>
+
+                        <!-- Certification Card 2 -->
+                        <div
+                            class="card-3d w-[500px] h-[650px] bg-surface-container-lowest border border-outline-variant/20 relative group overflow-hidden">
+                            <div
+                                class="absolute inset-0 gold-glint opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                            </div>
+                            <div class="p-10 h-full flex flex-col justify-between relative z-10">
+                                <div>
+                                    <div class="flex justify-between items-start mb-12">
+                                        <span class="material-symbols-outlined text-primary text-4xl"
+                                            style="font-variation-settings: 'FILL' 1;">verified</span>
+                                        <span
+                                            class="font-headline text-[10px] tracking-widest text-zinc-500 uppercase">Ref.
+                                            001/UIUX</span>
+                                    </div>
+                                    <h3 class="font-headline text-3xl font-bold text-on-surface mb-6 leading-tight">1st
+                                        Prize UI/UX
+                                        Designing </h3>
+                                    <div class="h-[2px] w-12 bg-primary mb-8"></div>
+                                    <p class="text-on-surface-variant text-sm leading-relaxed font-light mb-4">
+                                        Awarded by Anil Neerukonda Institute of Technology &amp; Sciences for the
+                                        1st-place in the UI/UX Design competition HELD IN 2026 IN RADIAN EVENT IT DEPT.
+                                    </p>
+                                    <ul class="space-y-2">
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> User-Centered Design
+                                        </li>
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Visual Hierarchy
+                                        </li>
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Wireframing
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Certificate Preview + Button -->
+                                <div class="mt-6">
+                                    <div
+                                        class="relative h-36 w-full bg-surface-container-low overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+                                        <img class="w-full h-full object-cover opacity-40 group-hover:opacity-80 transition-opacity"
+                                            src="https://res.cloudinary.com/dwye0zvy0/image/upload/v1774006623/UIUX.jpg_rdaedc.jpg"
+                                            alt="UI/UX Certificate" />
+                                        <div class="absolute inset-0 border border-primary/20 m-2 pointer-events-none">
+                                        </div>
+                                    </div>
+                                    <button
+                                        onclick="openLightbox('https://res.cloudinary.com/dwye0zvy0/image/upload/v1774006623/UIUX.jpg_rdaedc.jpg', 'UI/UX Designing Certificate')"
+                                        class="mt-4 w-full py-3 flex items-center justify-center gap-2 bg-gradient-to-r from-[#f2ca50] to-[#d4af37] text-black font-headline text-sm tracking-wider rounded-sm hover:opacity-90 active:scale-95 transition-all">
+                                        <span class="material-symbols-outlined text-lg"
+                                            style="font-variation-settings:'FILL' 1">visibility</span>
+                                        View Certificate
+                                    </button>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute bottom-0 right-0 w-24 h-24 bg-primary/5 -mr-12 -mb-12 rotate-45 border-t border-l border-primary/20">
+                            </div>
+                        </div>
+
+                        <!-- Certification Card 3 -->
+                        <div
+                            class="card-3d w-[500px] h-[650px] bg-surface-container-lowest border border-outline-variant/20 relative group overflow-hidden">
+                            <div
+                                class="absolute inset-0 gold-glint opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                            </div>
+                            <div class="p-10 h-full flex flex-col justify-between relative z-10">
+                                <div>
+                                    <div class="flex justify-between items-start mb-12">
+                                        <span class="material-symbols-outlined text-primary text-4xl"
+                                            style="font-variation-settings: 'FILL' 1;">bolt</span>
+                                        <span
+                                            class="font-headline text-[10px] tracking-widest text-zinc-500 uppercase">Ref.
+                                            089/INVTX</span>
+                                    </div>
+                                    <h3 class="font-headline text-3xl font-bold text-on-surface mb-6 leading-tight">
+                                        2nd Prize in INNOVATEX EVENT </h3>
+                                    <div class="h-[2px] w-12 bg-primary mb-8"></div>
+                                    <p class="text-on-surface-variant text-sm leading-relaxed font-light mb-4">
+                                        Presentation of innovative models demonstrating creativity, functionality, and
+                                        problem-solving skills.
+                                    </p>
+                                    <ul class="space-y-2">
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Innovation Frameworks
+                                        </li>
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Prototyping
+                                        </li>
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Creative Problem Solving
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Certificate Preview + Button -->
+                                <div class="mt-6">
+                                    <div
+                                        class="relative h-36 w-full bg-surface-container-low overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+                                        <img class="w-full h-full object-cover opacity-40 group-hover:opacity-80 transition-opacity"
+                                            src="https://res.cloudinary.com/dwye0zvy0/image/upload/v1774009187/INNOVEX.jpg_kur3kx.jpg"
+                                            alt="Innovatex Certificate" />
+                                        <div class="absolute inset-0 border border-primary/20 m-2 pointer-events-none">
+                                        </div>
+                                    </div>
+                                    <button
+                                        onclick="openLightbox('https://res.cloudinary.com/dwye0zvy0/image/upload/v1774009187/INNOVEX.jpg_kur3kx.jpg', 'Innovatex Certificate – Design Models')"
+                                        class="mt-4 w-full py-3 flex items-center justify-center gap-2 bg-gradient-to-r from-[#f2ca50] to-[#d4af37] text-black font-headline text-sm tracking-wider rounded-sm hover:opacity-90 active:scale-95 transition-all">
+                                        <span class="material-symbols-outlined text-lg"
+                                            style="font-variation-settings:'FILL' 1">visibility</span>
+                                        View Certificate
+                                    </button>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute bottom-0 right-0 w-24 h-24 bg-primary/5 -mr-12 -mb-12 rotate-45 border-t border-l border-primary/20">
+                            </div>
+                        </div>
+
+                        <!-- Certification Card 4 (New) -->
+                        <div
+                            class="card-3d w-[500px] h-[650px] bg-surface-container-lowest border border-outline-variant/20 relative group overflow-hidden">
+                            <div
+                                class="absolute inset-0 gold-glint opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                            </div>
+                            <div class="p-10 h-full flex flex-col justify-between relative z-10">
+                                <div>
+                                    <div class="flex justify-between items-start mb-12">
+                                        <span class="material-symbols-outlined text-primary text-4xl"
+                                            style="font-variation-settings: 'FILL' 1;">code</span>
+                                        <span
+                                            class="font-headline text-[10px] tracking-widest text-zinc-500 uppercase">Ref.
+                                            004/ANITS</span>
+                                    </div>
+                                    <h3 class="font-headline text-3xl font-bold text-on-surface mb-6 leading-tight">
+                                        1st Prize in LOGO DESIGN Competition</h3>
+                                    <div class="h-[2px] w-12 bg-primary mb-8"></div>
+                                    <p class="text-on-surface-variant text-sm leading-relaxed font-light mb-4">
+                                        two day national tech fest in held by CURSORS 2025 AT ANIL NEERUKONDA
+                                        INSTITUTE OF TECHNOLOGY AND SCIENES.
+                                    </p>
+                                    <ul class="space-y-2">
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Enhance Creativity
+                                        </li>
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Logo Design
+                                        </li>
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Brand Identity
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Certificate Preview + Button -->
+                                <div class="mt-6">
+                                    <div
+                                        class="relative h-36 w-full bg-surface-container-low overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+                                        <img class="w-full h-full object-cover opacity-40 group-hover:opacity-80 transition-opacity"
+                                            src="https://res.cloudinary.com/dwye0zvy0/image/upload/v1774009209/LOGO_DESIGN.jpg_fn6lgg.jpg"
+                                            alt="Front-End Certificate" />
+                                        <div class="absolute inset-0 border border-primary/20 m-2 pointer-events-none">
+                                        </div>
+                                    </div>
+                                    <button
+                                        onclick="openLightbox('https://res.cloudinary.com/dwye0zvy0/image/upload/v1774009209/LOGO_DESIGN.jpg_fn6lgg.jpg')"
+                                        class="mt-4 w-full py-3 flex items-center justify-center gap-2 bg-gradient-to-r from-[#f2ca50] to-[#d4af37] text-black font-headline text-sm tracking-wider rounded-sm hover:opacity-90 active:scale-95 transition-all">
+                                        <span class="material-symbols-outlined text-lg"
+                                            style="font-variation-settings:'FILL' 1">visibility</span>
+                                        View Certificate
+                                    </button>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute bottom-0 right-0 w-24 h-24 bg-primary/5 -mr-12 -mb-12 rotate-45 border-t border-l border-primary/20">
+                            </div>
+                        </div>
+
+                        <!-- Certification Card 5 (New) -->
+                        <div
+                            class="card-3d w-[500px] h-[650px] bg-surface-container-lowest border border-outline-variant/20 relative group overflow-hidden">
+                            <div
+                                class="absolute inset-0 gold-glint opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                            </div>
+                            <div class="p-10 h-full flex flex-col justify-between relative z-10">
+                                <div>
+                                    <div class="flex justify-between items-start mb-12">
+                                        <span class="material-symbols-outlined text-primary text-4xl"
+                                            style="font-variation-settings: 'FILL' 1;">palette</span>
+                                        <span
+                                            class="font-headline text-[10px] tracking-widest text-zinc-500 uppercase">Ref.
+                                            005/ANITS</span>
+                                    </div>
+                                    <h3 class="font-headline text-3xl font-bold text-on-surface mb-6 leading-tight">
+                                        2nd Prize in VIDEO MAKING Competition</h3>
+                                    <div class="h-[2px] w-12 bg-primary mb-8"></div>
+                                    <p class="text-on-surface-variant text-sm leading-relaxed font-light mb-4">
+
+                                    </p>
+                                    <ul class="space-y-2">
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Visual Storytelling
+                                        </li>
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> Video Editing
+                                        </li>
+                                        <li
+                                            class="flex items-center text-[11px] uppercase tracking-widest text-zinc-400">
+                                            <span class="w-1 h-1 bg-primary mr-2"></span> creative skills
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Certificate Preview + Button -->
+                                <div class="mt-6">
+                                    <div
+                                        class="relative h-36 w-full bg-surface-container-low overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+                                        <img class="w-full h-full object-cover opacity-40 group-hover:opacity-80 transition-opacity"
+                                            src="https://res.cloudinary.com/dwye0zvy0/image/upload/v1774009200/IEEE.jpg_zav5to.jpg"
+                                            alt="Graphic Design Certificate" />
+                                        <div class="absolute inset-0 border border-primary/20 m-2 pointer-events-none">
+                                        </div>
+                                    </div>
+                                    <button
+                                        onclick="openLightbox('https://res.cloudinary.com/dwye0zvy0/image/upload/v1774009200/IEEE.jpg_zav5to.jpg', 'Graphic Design & Digital Art Mastery')"
+                                        class="mt-4 w-full py-3 flex items-center justify-center gap-2 bg-gradient-to-r from-[#f2ca50] to-[#d4af37] text-black font-headline text-sm tracking-wider rounded-sm hover:opacity-90 active:scale-95 transition-all">
+                                        <span class="material-symbols-outlined text-lg"
+                                            style="font-variation-settings:'FILL' 1">visibility</span>
+                                        View Certificate
+                                    </button>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute bottom-0 right-0 w-24 h-24 bg-primary/5 -mr-12 -mb-12 rotate-45 border-t border-l border-primary/20">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Stats Section (Grid) -->
+        <section class="max-w-screen-2xl mx-auto px-12 py-32 grid grid-cols-1 md:grid-cols-3 gap-0">
+            <div
+                class="p-16 border-r border-outline-variant/10 bg-surface-container-lowest group hover:bg-surface-container-low transition-colors duration-500">
+                <span class="font-headline text-5xl font-bold text-primary block mb-4">03</span>
+                <span class="font-headline text-xs tracking-widest text-zinc-400 uppercase">Core Design Domains</span>
+                <p class="mt-8 text-on-surface-variant text-sm font-light">Deep expertise across UI/UX, Visual Branding,
+                    and Product Strategy validated by industry bodies.</p>
+            </div>
+            <div
+                class="p-16 border-r border-outline-variant/10 bg-surface-container-lowest group hover:bg-surface-container-low transition-colors duration-500">
+                <span class="font-headline text-5xl font-bold text-primary block mb-4">25+</span>
+                <span class="font-headline text-xs tracking-widest text-zinc-400 uppercase">Design Projects</span>
+                <p class="mt-8 text-on-surface-variant text-sm font-light">Synthesizing academic rigor with real-world
+                    application to deliver high-impact digital experiences.</p>
+            </div>
+            <div
+                class="p-16 bg-surface-container-lowest group hover:bg-surface-container-low transition-colors duration-500">
+                <span class="font-headline text-5xl font-bold text-primary block mb-4">100%</span>
+                <span class="font-headline text-xs tracking-widest text-zinc-400 uppercase">Creative Integrity</span>
+                <p class="mt-8 text-on-surface-variant text-sm font-light">A commitment to the highest standards of
+                    visual hierarchy and structural functionality.</p>
+            </div>
+        </section>
+        <!-- CTA Section -->
+        <section class="max-w-screen-2xl mx-auto px-12 py-24 mb-24">
+            <div
+                class="bg-surface-container p-16 relative overflow-hidden flex flex-col md:flex-row justify-between items-center">
+                <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/5 to-transparent"></div>
+                <div class="relative z-10 max-w-xl">
+                    <h2 class="font-headline text-4xl font-bold tracking-tight text-on-surface mb-6">READY TO ELEVATE
+                        YOUR INTERFACE?</h2>
+                    <p class="text-on-surface-variant font-light mb-0">Experience the intersection of technical
+                        validation and artistic intuition. Let's build something nocturnal.</p>
+                </div>
+                <button
+                    class="relative z-10 mt-12 md:mt-0 bg-primary text-on-primary font-headline uppercase tracking-widest text-sm px-12 py-5 font-bold hover:bg-primary-container transition-colors">
+                    Begin Collaboration
+                </button>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-[#0e0e0e] rounded-none w-full py-16 bg-[#131313] border-t border-zinc-800/20">
+        <div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-screen-2xl mx-auto">
+            <div class="text-lg font-black text-zinc-100 font-headline mb-8 md:mb-0">NOCTURNAL GALLERY</div>
+            <div class="flex space-x-12 mb-8 md:mb-0">
+                <a class="font-['Manrope'] text-[10px] uppercase tracking-widest text-zinc-600 hover:text-zinc-100 transition-colors"
+                    href="https://www.linkedin.com/in/goutham-pothuraju-223142322/" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
+                <a class="font-['Manrope'] text-[10px] uppercase tracking-widest text-zinc-600 hover:text-zinc-100 transition-colors"
+                    href="#">Behance</a>
+                <a class="font-['Manrope'] text-[10px] uppercase tracking-widest text-zinc-600 hover:text-zinc-100 transition-colors"
+                    href="#">Dribbble</a>
+                <a class="font-['Manrope'] text-[10px] uppercase tracking-widest text-zinc-600 hover:text-zinc-100 transition-colors"
+                    href="#">Contact</a>
+            </div>
+            <div class="font-['Manrope'] text-[10px] uppercase tracking-widest text-zinc-600">
+                © 2024 THE NOCTURNAL GALLERY. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Certificate Lightbox Modal (Reference Design) -->
+    <div id="cert-lightbox" class="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center">
+        <div id="lightbox-panel"
+            class="relative bg-[#1a1f3c] rounded-xl shadow-2xl w-[95%] max-w-2xl max-h-[90vh] overflow-y-auto"
+            style="transform:scale(0.9);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1)">
+            <!-- Title Bar -->
+            <div class="flex items-center gap-4 px-6 py-4 border-b border-white/10">
+                <button onclick="closeLightbox()"
+                    class="w-10 h-10 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center text-white transition-all shrink-0 shadow-lg">
+                    <span class="material-symbols-outlined text-xl font-bold">close</span>
+                </button>
+                <h2 id="lightbox-title" class="font-headline text-white text-lg font-bold"></h2>
+            </div>
+            <!-- Certificate Image -->
+            <div class="p-6 bg-white">
+                <img id="lightbox-img" src="" alt="Full Certificate" class="w-full h-auto rounded object-contain" />
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLightbox(src, title) {
+            const lightbox = document.getElementById('cert-lightbox');
+            const panel = document.getElementById('lightbox-panel');
+            const img = document.getElementById('lightbox-img');
+            const titleEl = document.getElementById('lightbox-title');
+            img.src = src;
+            if (title) titleEl.textContent = title;
+            lightbox.classList.add('active');
+            setTimeout(() => { panel.style.transform = 'scale(1)'; }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('cert-lightbox');
+            const panel = document.getElementById('lightbox-panel');
+            panel.style.transform = 'scale(0.9)';
+            setTimeout(() => { lightbox.classList.remove('active'); }, 350);
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+        document.getElementById('cert-lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'cert-lightbox') closeLightbox();
+        });
+
+        // Carousel left/right button controls
+        const carousel = document.getElementById('cert-carousel');
+        const scrollAmount = 550; // approx one card + gap
+
+        document.getElementById('carousel-next').addEventListener('click', () => {
+            carousel.scrollLeft += scrollAmount;
+        });
+
+        document.getElementById('carousel-prev').addEventListener('click', () => {
+            carousel.scrollLeft -= scrollAmount;
+        });
+    </script>
+</body>
+
+</html>
